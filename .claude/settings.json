@@ -1,0 +1,5 @@
+{
+  "permissions": {
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Bash(pnpm run deploy:*)", "Bash(npx wrangler deploy:*)"]
+  }
+}
