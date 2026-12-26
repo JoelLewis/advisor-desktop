@@ -29,18 +29,13 @@ type WelcomeOverlayProps = {
 }
 
 export function WelcomeOverlay({ forceOpen, onDismiss }: WelcomeOverlayProps = {}) {
-  const [visible, setVisible] = useState(false)
-  const toggleAnnotations = useUIStore((s) => s.toggleAnnotations)
-
   // First-visit auto-show
-  useEffect(() => {
-    if (!hasBeenWelcomed()) {
-      setVisible(true)
-    }
-  }, [])
+  const [visible, setVisible] = useState(() => !hasBeenWelcomed())
+  const toggleAnnotations = useUIStore((s) => s.toggleAnnotations)
 
   // External trigger
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- opens when the About button raises forceOpen
     if (forceOpen) setVisible(true)
   }, [forceOpen])
 

@@ -128,6 +128,7 @@ export function AIChatPanel() {
   // Consume initial message when panel opens with one
   useEffect(() => {
     if (initialMessage) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- consumes a one-shot message queued in the UI store
       handleSend(initialMessage)
       clearInitialMessage()
     }
@@ -143,6 +144,7 @@ export function AIChatPanel() {
         timestamp: new Date().toISOString(),
         richCards: [pendingShareCard],
       }
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- consumes a one-shot share card queued in the UI store
       setMessages((prev) => [...prev, userMessage])
       sendMutation.mutate(
         { message: `Analyze ${pendingShareCard.entityName}`, context: buildContext() },

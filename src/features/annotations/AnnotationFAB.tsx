@@ -12,6 +12,7 @@ export function AnnotationFAB() {
   // Track --drawer-height CSS custom property to position FAB above drawer
   useEffect(() => {
     if (!panelOpen) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- mirrors the --drawer-height CSS variable (DOM is the source)
       setBottomOffset(24)
       return
     }

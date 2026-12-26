@@ -31,6 +31,7 @@ const PRIORITY_CONFIG: Record<NBAPriority, { count: number; dotColor: string; la
   low: { count: 1, dotColor: 'bg-text-tertiary', label: 'Low', textColor: 'text-text-tertiary' },
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared constant; costs a full reload on edit, dev only
 export { CATEGORY_CONFIG }
 
 type UrgencyBucket = 'time_critical' | 'this_week' | 'this_month' | 'when_convenient'

@@ -90,6 +90,7 @@ export function RebalancePage() {
     if (preselectedModel && accounts && driftSummary) {
       const modelDriftedIds = driftedAccountsByModel.get(preselectedModel) ?? []
       if (modelDriftedIds.length > 0) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- preselects the drifted accounts once the query data for ?model= arrives
         setSelectedIds(new Set(modelDriftedIds))
       }
     }

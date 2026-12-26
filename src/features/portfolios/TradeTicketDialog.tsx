@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react'
 import { AlertTriangle, Check } from 'lucide-react'
 import { useSubmitTrade, usePreTradeCheck } from '@/hooks/use-orders'
 import { useSymbolSearch } from '@/hooks/use-trading'
@@ -90,15 +90,20 @@ export function TradeTicketDialog({
 
   // Stable refs for mutation methods (identity changes each render but behavior is stable)
   const tradeResetRef = useRef(trade.reset)
-  tradeResetRef.current = trade.reset
   const preCheckResetRef = useRef(preCheck.reset)
-  preCheckResetRef.current = preCheck.reset
   const preCheckMutateRef = useRef(preCheck.mutate)
-  preCheckMutateRef.current = preCheck.mutate
+  // Refreshed in a layout effect rather than during render (React forbids ref writes in render).
+  // Layout effects run before the passive effects and timers below that read these refs.
+  useLayoutEffect(() => {
+    tradeResetRef.current = trade.reset
+    preCheckResetRef.current = preCheck.reset
+    preCheckMutateRef.current = preCheck.mutate
+  })
 
   // Sync prefill when dialog opens
   useEffect(() => {
     if (open) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- resets the ticket from the prefill each time the dialog opens
       setAssetClass(prefill?.assetClass ?? detectAssetClass(prefill?.assetClass))
       setSymbol(prefill?.symbol ?? '')
       setSide((prefill?.side as EquitySide) ?? 'buy')
@@ -123,6 +128,7 @@ export function TradeTicketDialog({
     const trimmed = symbol.trim()
     const qty = Number(quantity)
     if (!trimmed || qty <= 0 || !accountId || effectivePrice <= 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- clears the last compliance result while the order is incomplete
       setCompliancePassed(null)
       setComplianceViolations([])
       return

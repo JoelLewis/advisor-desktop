@@ -44,13 +44,17 @@ function useEntityNames(matches: ReturnType<typeof useMatches>): Map<string, str
   const { data: account } = useAccount(accountId)
   const { data: household } = useHousehold(householdId)
 
+  const clientName = client?.fullName
+  const accountName = account?.name
+  const householdName = household?.name
+
   return useMemo(() => {
     const names = new Map<string, string>()
-    if (client?.fullName) names.set(clientPath, client.fullName)
-    if (account?.name) names.set(accountPath, account.name)
-    if (household?.name) names.set(householdPath, household.name)
+    if (clientName) names.set(clientPath, clientName)
+    if (accountName) names.set(accountPath, accountName)
+    if (householdName) names.set(householdPath, householdName)
     return names
-  }, [client?.fullName, account?.name, household?.name, clientPath, accountPath, householdPath])
+  }, [clientName, accountName, householdName, clientPath, accountPath, householdPath])
 }
 
 export function BreadcrumbBar() {

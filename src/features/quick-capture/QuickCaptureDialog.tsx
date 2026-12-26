@@ -33,6 +33,7 @@ export function QuickCaptureDialog() {
   // Reset on close
   useEffect(() => {
     if (!open) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- resets the form when the dialog closes
       setTitle('')
       setPriority('medium')
       setCaptureType('task')

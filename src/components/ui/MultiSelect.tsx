@@ -43,6 +43,7 @@ export function MultiSelect({ options, selected, onChange, placeholder, classNam
 
   // Reset focused index when dropdown opens/closes
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resets keyboard focus when the dropdown opens or closes
     setFocusedIndex(open ? 0 : -1)
   }, [open])
 
