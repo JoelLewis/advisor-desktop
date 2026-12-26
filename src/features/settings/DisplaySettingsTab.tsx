@@ -63,7 +63,10 @@ export function DisplaySettingsPanel() {
   const update = useUpdateDisplaySettings()
   const [settings, setSettings] = useState<DisplaySettings | null>(null)
 
-  useEffect(() => { if (data) setSettings(data) }, [data])
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- seeds the editable draft from the saved settings when they load
+    if (data) setSettings(data)
+  }, [data])
 
   if (isLoading || !settings) return <Skeleton className="h-64" />
 

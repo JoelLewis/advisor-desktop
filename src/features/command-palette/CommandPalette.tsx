@@ -40,6 +40,7 @@ export function CommandPalette() {
   useEffect(() => {
     if (isOpen) {
       setQuery('')
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- resets the palette each time it opens
       setActiveIndex(0)
       requestAnimationFrame(() => inputRef.current?.focus())
     }
@@ -47,6 +48,7 @@ export function CommandPalette() {
 
   // Reset active index on results change
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- keeps the active option in range when results change
     setActiveIndex(0)
   }, [results])
 

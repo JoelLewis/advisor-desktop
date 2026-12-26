@@ -39,4 +39,5 @@ export function AnnotationHotspot({ number, theme, active, style, onClick }: Pro
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- shared constant; costs a full reload on edit, dev only
 export { THEME_COLORS }

@@ -34,6 +34,7 @@ export function useHotspotPositions(annotations: Annotation[], enabled: boolean)
 
   useEffect(() => {
     if (!enabled || annotations.length === 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- positions are measured from the DOM; cleared when annotations turn off
       setPositions(new Map())
       return
     }

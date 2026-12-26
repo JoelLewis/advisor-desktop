@@ -244,7 +244,10 @@ export function NBASettingsPanel() {
   const [settings, setSettings] = useState<NBASettings | null>(null)
   const { data: nbas } = useNBAs({ dismissed: 'false' })
 
-  useEffect(() => { if (data) setSettings(data) }, [data])
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- seeds the editable draft from the saved settings when they load
+    if (data) setSettings(data)
+  }, [data])
 
   // Live re-rank preview: recompute composite scores with current weights
   const rankedPreview = useMemo(() => {

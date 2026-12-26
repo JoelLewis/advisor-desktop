@@ -29,7 +29,10 @@ export function PermissionMatrixCard() {
   const update = useUpdateAIPermissions()
   const [matrix, setMatrix] = useState<AIPermissionMatrix | null>(null)
 
-  useEffect(() => { if (data) setMatrix(data) }, [data])
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- seeds the editable draft from the saved settings when they load
+    if (data) setMatrix(data)
+  }, [data])
 
   function save() {
     if (matrix) update.mutate(matrix, {
