@@ -122,7 +122,7 @@ The entire app runs client-side with [MSW](https://mswjs.io/) intercepting all A
 |---|---|
 | Framework | React 18 |
 | Language | TypeScript (strict mode) |
-| Build | Vite 6 |
+| Build | Vite 8 |
 | Styling | Tailwind CSS 3.4 + shadcn/ui + Radix primitives |
 | State | Zustand (UI) + TanStack Query (server) |
 | Tables | TanStack Table with virtual scroll |
