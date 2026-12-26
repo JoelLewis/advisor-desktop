@@ -7,3 +7,15 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+        exclude-patterns:
+          - eslint-plugin-react-refresh
+    ignore:
+      # Needs the flat-config ESLint migration first (legacy .eslintrc.cjs on ESLint 8).
+      - dependency-name: eslint-plugin-react-refresh
+        versions: [">=0.5.0"]
+      # v9 is a large type-level breaking change (~500 type errors).
+      - dependency-name: "@tanstack/react-table"
+        update-types: ["version-update:semver-major"]
+      # v3 breaks Formatter/TooltipProps types; revisit after the #6 decision.
+      - dependency-name: recharts
+        update-types: ["version-update:semver-major"]
