@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './fixtures'
 
 test.describe('Rebalance flow', () => {
   test('portfolios page shows accounts with drift indicators', async ({ page }) => {

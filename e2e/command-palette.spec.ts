@@ -1,60 +1,37 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './fixtures'
 
 test.describe('Command palette', () => {
   test('Ctrl+K opens command palette', async ({ page }) => {
     await page.goto('/dashboard')
-    await page.waitForTimeout(2000)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 10_000 })
 
-    // Open command palette with keyboard shortcut
     await page.keyboard.press('Control+k')
-    await page.waitForTimeout(500)
 
-    // Look for the command palette dialog/modal
-    const palette = page.locator('[role="dialog"], [data-testid*="command"], [cmdk-root]').first()
-    const isVisible = await palette.isVisible().catch(() => false)
+    const palette = page.getByRole('dialog', { name: 'Command palette' })
+    await expect(palette).toBeVisible()
 
-    if (isVisible) {
-      // Type a search query
-      const input = palette.locator('input').first()
-      await input.fill('John')
-      await page.waitForTimeout(500)
+    const input = palette.getByRole('combobox', { name: 'Search' })
+    await expect(input).toBeFocused()
+    await input.fill('John')
+    await expect(palette.getByRole('option').first()).toBeVisible({ timeout: 10_000 })
 
-      // Should show search results
-      const results = palette.locator('[cmdk-item], [role="option"], li')
-      const count = await results.count()
-      expect(count).toBeGreaterThan(0)
-
-      // Close with Escape
-      await page.keyboard.press('Escape')
-      await page.waitForTimeout(300)
-    }
+    await page.keyboard.press('Escape')
+    await expect(palette).toBeHidden()
   })
 
   test('navigating to a client from search', async ({ page }) => {
     await page.goto('/dashboard')
-    await page.waitForTimeout(2000)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 10_000 })
 
     await page.keyboard.press('Control+k')
-    await page.waitForTimeout(500)
+    const palette = page.getByRole('dialog', { name: 'Command palette' })
+    await palette.getByRole('combobox', { name: 'Search' }).fill('Robert')
 
-    const palette = page.locator('[role="dialog"], [data-testid*="command"], [cmdk-root]').first()
-    const isVisible = await palette.isVisible().catch(() => false)
+    const firstResult = palette.getByRole('option').first()
+    await expect(firstResult).toBeVisible({ timeout: 10_000 })
+    await firstResult.click()
 
-    if (isVisible) {
-      const input = palette.locator('input').first()
-      await input.fill('Robert')
-      await page.waitForTimeout(800)
-
-      // Click first result
-      const firstResult = palette.locator('[cmdk-item], [role="option"], li').first()
-      const resultVisible = await firstResult.isVisible().catch(() => false)
-      if (resultVisible) {
-        await firstResult.click()
-        await page.waitForTimeout(1000)
-        // Should have navigated away from dashboard
-        const url = page.url()
-        expect(url).not.toBe('http://localhost:5173/dashboard')
-      }
-    }
+    await expect(palette).toBeHidden()
+    await expect(page).not.toHaveURL(/\/dashboard$/)
   })
 })

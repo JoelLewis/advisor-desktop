@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './fixtures'
 
 test.describe('Client navigation flow', () => {
   test('clients list → client detail → account detail', async ({ page }) => {
@@ -7,7 +7,7 @@ test.describe('Client navigation flow', () => {
     await expect(page.getByRole('heading', { name: /clients/i }).first()).toBeVisible({ timeout: 10_000 })
 
     // Step 2: Client rows should render
-    const clientRows = page.locator('table tbody tr, [role="row"]').filter({ hasNot: page.locator('th') })
+    const clientRows = page.locator('table tbody tr')
     await expect(clientRows.first()).toBeVisible({ timeout: 10_000 })
 
     // Step 3: Click first client
