@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './fixtures'
 
 const topLevelRoutes = [
   { path: '/dashboard', title: 'Dashboard' },

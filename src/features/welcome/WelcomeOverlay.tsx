@@ -59,6 +59,24 @@ export function WelcomeOverlay({ forceOpen, onDismiss }: WelcomeOverlayProps = {
     })
   }, [toggleAnnotations, onDismiss])
 
+  // The overlay is modal: while it is up, Escape dismisses it and the app's global shortcuts
+  // (Ctrl/Cmd+K, Alt+1..0, etc. in AppShell) are held back. Otherwise Ctrl+K on a first visit
+  // opens the command palette underneath this overlay and moves focus into it.
+  useEffect(() => {
+    if (!visible) return
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        e.stopPropagation()
+        dismiss()
+      } else if (e.metaKey || e.ctrlKey || e.altKey) {
+        e.stopPropagation()
+      }
+    }
+    // Capture phase, so this runs before AppShell's bubble-phase listener on window.
+    window.addEventListener('keydown', handleKeyDown, true)
+    return () => window.removeEventListener('keydown', handleKeyDown, true)
+  }, [visible, dismiss])
+
   if (!visible) return null
 
   return createPortal(

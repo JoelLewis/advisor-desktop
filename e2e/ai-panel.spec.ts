@@ -1,34 +1,31 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from './fixtures'
 
 test.describe('AI panel interaction', () => {
   test('AI panel opens and shows suggested prompts', async ({ page }) => {
     await page.goto('/dashboard')
-    await page.waitForTimeout(2000)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 10_000 })
 
-    // Look for the AI panel trigger button (sparkles icon or "AI" text in top bar)
-    const aiTrigger = page.locator('button').filter({ hasText: /ai|assistant|chat/i }).first()
-      .or(page.locator('[aria-label*="AI"], [data-testid*="ai-panel"], button:has(svg)').first())
+    await page.getByRole('button', { name: 'Toggle AI assistant' }).click()
 
-    // Try keyboard shortcut to open AI panel
-    await page.keyboard.press('Alt+a')
-    await page.waitForTimeout(1000)
+    const panel = page.getByRole('complementary').filter({ has: page.getByRole('button', { name: 'Close panel' }) })
+    await expect(panel).toBeVisible()
+    await expect(panel.getByText('How can I help?')).toBeVisible({ timeout: 10_000 })
+    // Suggested prompts are the buttons under the greeting; at least one must render.
+    await expect(panel.getByRole('button').filter({ hasText: /\w+ \w+ \w+/ }).first()).toBeVisible()
 
-    // Check if panel opened — look for panel content or suggested prompts
-    const panelVisible = await page.locator('[data-testid*="ai-panel"], [role="complementary"]').first().isVisible().catch(() => false)
+    await panel.getByRole('button', { name: 'Close panel' }).click()
+    await expect(panel).toBeHidden()
+  })
 
-    if (!panelVisible) {
-      // Try clicking any visible AI trigger
-      const buttons = page.locator('button')
-      const count = await buttons.count()
-      for (let i = 0; i < count; i++) {
-        const text = await buttons.nth(i).textContent().catch(() => '')
-        if (text?.toLowerCase().includes('ai') || text?.toLowerCase().includes('assistant')) {
-          await buttons.nth(i).click()
-          await page.waitForTimeout(1000)
-          break
-        }
-      }
-    }
+  test('Ctrl+J toggles the AI panel', async ({ page }) => {
+    await page.goto('/dashboard')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible({ timeout: 10_000 })
+
+    const closeButton = page.getByRole('button', { name: 'Close panel' })
+    await page.keyboard.press('Control+j')
+    await expect(closeButton).toBeVisible()
+    await page.keyboard.press('Control+j')
+    await expect(closeButton).toBeHidden()
   })
 
   test('dashboard renders without console errors', async ({ page }) => {
